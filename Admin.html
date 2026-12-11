@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAPSHIPP Product Manager</title>
+<style>
+  :root{--navy:#0b2a5b;--blue:#1f5eff;--gold:#ffc83d;--ink:#18233a;--muted:#66728a;--line:#e3e8f1;--bg:#f4f7fc;--ok:#13895b;--bad:#d23b3b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+  button,input,select,textarea{font:inherit}
+  .top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}
+  .top b{letter-spacing:.08em}.top small{opacity:.7}.top .sp{flex:1}
+  .top button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:8px;padding:7px 11px}
+  .tabs{display:flex;gap:6px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:50px;z-index:4;overflow-x:auto}
+  .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;white-space:nowrap;font-weight:600;color:#40506a}
+  .tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+  main{max-width:980px;margin:auto;padding:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  h2{margin:0 0 12px;font-size:18px;color:var(--navy)}
+  label{display:block;font-size:13px;font-weight:650;color:#43526b;margin:12px 0 5px}
+  label .hint{font-weight:400;color:var(--muted)}
+  input[type=text],input[type=number],input[type=password],input[type=url],select,textarea{width:100%;border:1px solid #d6deea;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);outline:0}
+  input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1f5eff22}
+  textarea{min-height:84px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+  @media(max-width:600px){.row,.row3{grid-template-columns:1fr 1fr}.row3>:last-child{grid-column:1/-1}}
+  .btn{border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer}
+  .btn-p{background:var(--blue);color:#fff}.btn-g{background:#eef2f9;color:var(--navy)}.btn-d{background:#fdecec;color:var(--bad)}
+  .btn:disabled{opacity:.55}
+  .savebar{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;margin:0 -16px -16px;border-radius:0 0 14px 14px}
+  .savebar .btn-p{flex:1}
+  .toggle{display:flex;align-items:center;gap:10px;margin-top:12px;font-weight:600}
+  .toggle input{width:20px;height:20px}
+  .pill{display:inline-block;background:#eef7f1;color:var(--ok);border-radius:6px;padding:2px 7px;font-size:12px;font-weight:700}
+  .muted{color:var(--muted)}
+  .imgs{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .imgs .im{position:relative;width:92px;height:92px;border-radius:10px;overflow:hidden;background:#eef2f8;border:1px solid var(--line)}
+  .imgs img{width:100%;height:100%;object-fit:cover}
+  .imgs .im button{position:absolute;border:0;border-radius:6px;background:rgba(0,0,0,.62);color:#fff;font-size:12px;padding:2px 6px}
+  .imgs .x{top:4px;right:4px}.imgs .l{bottom:4px;left:4px}
+  .imgs .im.first:after{content:"MAIN";position:absolute;left:4px;top:4px;background:var(--gold);color:#000;font-size:10px;font-weight:800;padding:1px 5px;border-radius:4px}
+  .add-img{width:92px;height:92px;border:2px dashed #c2cde0;border-radius:10px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12px;cursor:pointer;background:#fafcff}
+  .list-tools{display:flex;gap:8px;margin-bottom:12px}.list-tools input{flex:1}.list-tools select{width:auto}
+  .prod{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+  .prod:first-child{border-top:0}
+  .prod img{width:56px;height:56px;border-radius:9px;object-fit:cover;background:#eef2f8}
+  .prod .nm{font-weight:700;line-height:1.3}.prod .mt{font-size:12px;color:var(--muted)}
+  .prod.off{opacity:.5}
+  .stock{display:flex;align-items:center;gap:4px}
+  .stock button{width:30px;height:30px;border:1px solid var(--line);background:#fff;border-radius:7px}
+  .stock input{width:52px;text-align:center;padding:6px}
+  .acts{display:flex;gap:6px;margin-top:6px;justify-content:flex-end}
+  .acts button{font-size:12px;padding:6px 10px}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px #0004;z-index:20;max-width:90%;display:none}
+  .toast.err{background:var(--bad)}
+  .pin{max-width:360px;margin:12vh auto;text-align:center}
+  .pin input{text-align:center;font-size:24px;letter-spacing:6px}
+  .cat{border-top:1px solid var(--line);padding:10px 0}.cat:first-child{border-top:0}
+  .cat b{color:var(--navy)}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chips span{background:#eef2f9;border-radius:999px;padding:4px 10px;font-size:13px}
+  .hidden{display:none!important}
+  .disc{font-size:12px;color:var(--ok);font-weight:700;margin-top:4px}
+  .uploading{font-size:12px;color:var(--blue);margin-top:6px}
+</style>
+</head>
+<body>
+
+<div id="pinView" class="pin card">
+  <h2 style="font-size:22px">TAPSHIPP Product Manager</h2>
+  <p class="muted">Enter your admin PIN to manage products.</p>
+  <input id="pinInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••••">
+  <button class="btn btn-p" style="width:100%;margin-top:12px" id="pinBtn">Unlock</button>
+  <p id="pinErr" style="color:var(--bad)"></p>
+</div>
+
+<div id="app" class="hidden">
+  <div class="top"><b>TAPSHIPP</b><small>Product Manager</small><span class="sp"></span><button id="lockBtn">Lock</button></div>
+  <div class="tabs">
+    <button data-tab="list" class="on">📦 Products</button>
+    <button data-tab="form">➕ Add product</button>
+    <button data-tab="cats">🗂 Categories</button>
+  </div>
+  <main>
+    <!-- PRODUCT LIST -->
+    <section id="tab-list" class="card">
+      <div class="list-tools">
+        <input id="q" type="text" placeholder="Search name, ID, brand…">
+        <select id="fCat"><option value="">All categories</option></select>
+      </div>
+      <div class="muted" id="count" style="font-size:13px;margin-bottom:6px"></div>
+      <div id="plist"></div>
+    </section>
+
+    <!-- ADD / EDIT FORM -->
+    <section id="tab-form" class="card hidden">
+      <h2 id="formTitle">Add a new product</h2>
+      <form id="pform" autocomplete="off">
+        <input type="hidden" id="f_id">
+        <label>Product name *</label>
+        <input type="text" id="f_name" required maxlength="140" placeholder="e.g. boAt Rockerz 450 Wireless Headphones">
+
+        <div class="row">
+          <div><label>Category *</label><select id="f_category" required></select></div>
+          <div><label>Subcategory</label><select id="f_subcategory"></select></div>
+        </div>
+
+        <div class="row3">
+          <div><label>Selling price (₹) *</label><input type="number" id="f_price" min="1" step="0.01" required inputmode="decimal"></div>
+          <div><label>MRP (₹) <span class="hint">original price</span></label><input type="number" id="f_mrp" min="0" step="0.01" inputmode="decimal"></div>
+          <div><label>Stock *</label><input type="number" id="f_stock" min="0" step="1" required inputmode="numeric" value="10"></div>
+        </div>
+        <div class="disc" id="discInfo"></div>
+
+        <label>Photos <span class="hint">— up to 5. The first is the main photo. Taken straight from your phone is fine.</span></label>
+        <div class="imgs" id="imgs"></div>
+        <input type="file" id="fileInput" accept="image/*" multiple class="hidden">
+        <div id="upStatus" class="uploading"></div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <input type="url" id="imgUrl" placeholder="…or paste an image link (Drive links work too)">
+          <button type="button" class="btn btn-g" id="addUrl">Add</button>
+        </div>
+
+        <label>Brand</label>
+        <input type="text" id="f_brand" maxlength="80" placeholder="e.g. boAt">
+
+        <label>Description</label>
+        <textarea id="f_description" maxlength="3000" placeholder="2–4 sentences: what it is, who it's for, why it's good."></textarea>
+
+        <label>Key features <span class="hint">— one per line</span></label>
+        <textarea id="f_features" placeholder="40 hours battery&#10;Bluetooth 5.3&#10;Fast charging"></textarea>
+
+        <label>Specifications <span class="hint">— e.g. Colour: Black | Weight: 250 g</span></label>
+        <textarea id="f_specifications" style="min-height:60px"></textarea>
+
+        <div class="row">
+          <div><label>Warranty</label><input type="text" id="f_warranty" placeholder="e.g. 1 year manufacturer warranty"></div>
+          <div><label>Search tags <span class="hint">comma separated</span></label><input type="text" id="f_tags" placeholder="bluetooth, wireless, gift"></div>
+        </div>
+        <label>Delivery info <span class="hint">(leave blank for the store default)</span></label>
+        <input type="text" id="f_delivery" placeholder="e.g. Delivered in 5–8 working days">
+        <label>Return policy <span class="hint">(leave blank for the store default)</span></label>
+        <input type="text" id="f_returns" placeholder="e.g. 5-day replacement for damaged items">
+
+        <label class="toggle"><input type="checkbox" id="f_active" checked> Show on website</label>
+        <label class="toggle"><input type="checkbox" id="f_featured"> ⭐ Feature on home page</label>
+
+        <div class="savebar">
+          <button type="button" class="btn btn-g" id="resetBtn">Clear</button>
+          <button type="submit" class="btn btn-p" id="saveBtn">Save product</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="tab-cats" class="card hidden">
+      <h2>Categories & subcategories</h2>
+      <p class="muted" style="margin-top:-6px">Customers browse Category → Subcategory. Empty ones are hidden on the website automatically.</p>
+      <div class="row">
+        <div><label>Category</label><input type="text" id="c_cat" list="catList" placeholder="e.g. Electronics"></div>
+        <div><label>Subcategory <span class="hint">(optional)</span></label><input type="text" id="c_sub" placeholder="e.g. Mobile Phones"></div>
+      </div>
+      <datalist id="catList"></datalist>
+      <label>Icon <span class="hint">— one emoji, e.g. 📱 💻 🎧 👕 🏠</span></label>
+      <input type="text" id="c_icon" maxlength="4" style="width:90px">
+      <button class="btn btn-p" style="margin-top:12px" id="addCatBtn">Add</button>
+      <div id="catTree" style="margin-top:18px"></div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  var PIN = sessionStorage.getItem("tapshipp_admin_pin") || "";
+  var DATA = {products: [], categories: {}};
+  var IMAGES = [];
+  var $ = function (id) { return document.getElementById(id); };
+
+  function call(fn) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    return new Promise(function (resolve, reject) {
+      var runner = google.script.run.withSuccessHandler(resolve).withFailureHandler(function (e) { reject(e); });
+      runner[fn].apply(runner, args);
+    });
+  }
+  function toast(msg, err) {
+    var t = $("toast"); t.textContent = msg; t.className = "toast" + (err ? " err" : ""); t.style.display = "block";
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.style.display = "none"; }, err ? 5000 : 2600);
+  }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function money(n) { return "₹" + Number(n || 0).toLocaleString("en-IN"); }
+  function errMsg(e) { return (e && e.message) || String(e); }
+
+  /* ---------- PIN ---------- */
+  function unlock(pin) {
+    $("pinBtn").disabled = true; $("pinErr").textContent = "";
+    call("adminLoad", pin).then(function (d) {
+      PIN = pin; sessionStorage.setItem("tapshipp_admin_pin", pin);
+      DATA = d; $("pinView").classList.add("hidden"); $("app").classList.remove("hidden");
+      renderAll();
+    }).catch(function (e) {
+      sessionStorage.removeItem("tapshipp_admin_pin"); $("pinErr").textContent = errMsg(e);
+    }).then(function () { $("pinBtn").disabled = false; });
+  }
+  $("pinBtn").onclick = function () { unlock($("pinInput").value.trim()); };
+  $("pinInput").onkeydown = function (e) { if (e.key === "Enter") unlock(this.value.trim()); };
+  $("lockBtn").onclick = function () { sessionStorage.removeItem("tapshipp_admin_pin"); location.reload(); };
+  if (PIN) unlock(PIN);
+
+  function reload() { return call("adminLoad", PIN).then(function (d) { DATA = d; renderAll(); }); }
+
+  /* ---------- Tabs ---------- */
+  document.querySelectorAll(".tabs button").forEach(function (b) {
+    b.onclick = function () { showTab(b.dataset.tab); };
+  });
+  function showTab(name) {
+    document.querySelectorAll(".tabs button").forEach(function (x) { x.classList.toggle("on", x.dataset.tab === name); });
+    ["list","form","cats"].forEach(function (t) { $("tab-" + t).classList.toggle("hidden", t !== name); });
+    window.scrollTo(0, 0);
+  }
+
+  function renderAll() { renderCategorySelects(); renderList(); renderCats(); }
+
+  /* ---------- Product list ---------- */
+  $("q").oninput = renderList; $("fCat").onchange = renderList;
+  function renderList() {
+    var q = $("q").value.trim().toLowerCase(), fc = $("fCat").value;
+    var list = DATA.products.filter(function (p) {
+      return (!fc || p.category === fc) && (!q || (p.name + " " + p.id + " " + p.brand + " " + p.subcategory).toLowerCase().indexOf(q) > -1);
+    });
+    $("count").textContent = list.length + " of " + DATA.products.length + " products";
+    $("plist").innerHTML = list.map(function (p) {
+      var img = (p.images && p.images[0]) || "";
+      return '<div class="prod ' + (p.active ? "" : "off") + '">' +
+        (img ? '<img src="' + esc(img) + '" alt="" loading="lazy">' : '<img alt="">') +
+        '<div><div class="nm">' + esc(p.name) + '</div><div class="mt">' + esc(p.id) + ' · ' + esc(p.category) + (p.subcategory ? " › " + esc(p.subcategory) : "") +
+        ' · <b>' + money(p.price) + '</b>' + (p.active ? "" : " · hidden") + (p.featured ? " · ⭐" : "") + '</div></div>' +
+        '<div><div class="stock"><button data-d="-1" data-id="' + esc(p.id) + '">−</button><input value="' + p.stock + '" data-sid="' + esc(p.id) + '" inputmode="numeric"><button data-d="1" data-id="' + esc(p.id) + '">+</button></div>' +
+        '<div class="acts"><button class="btn btn-g" data-edit="' + esc(p.id) + '">Edit</button><button class="btn btn-g" data-copy="' + esc(p.id) + '">Copy</button></div></div></div>';
+    }).join("") || '<p class="muted">No products yet. Tap “Add product”.</p>';
+
+    $("plist").querySelectorAll("[data-d]").forEach(function (b) {
+      b.onclick = function () {
+        var inp = $("plist").querySelector('[data-sid="' + b.dataset.id + '"]');
+        inp.value = Math.max(0, (Number(inp.value) || 0) + Number(b.dataset.d)); saveStock(b.dataset.id, inp.value);
+      };
+    });
+    $("plist").querySelectorAll("[data-sid]").forEach(function (i) { i.onchange = function () { saveStock(i.dataset.sid, i.value); }; });
+    $("plist").querySelectorAll("[data-edit]").forEach(function (b) { b.onclick = function () { editProduct(b.dataset.edit, false); }; });
+    $("plist").querySelectorAll("[data-copy]").forEach(function (b) { b.onclick = function () { editProduct(b.dataset.copy, true); }; });
+  }
+  var stockTimers = {};
+  function saveStock(id, val) {
+    clearTimeout(stockTimers[id]);
+    stockTimers[id] = setTimeout(function () {
+      call("adminQuickUpdate", PIN, id, {stock: Number(val)}).then(function () {
+        var p = DATA.products.filter(function (x) { return x.id === id; })[0]; if (p) p.stock = Number(val);
+        toast("Stock saved");
+      }).catch(function (e) { toast(errMsg(e), true); });
+    }, 600);
+  }
+
+  /* ---------- Category selects ---------- */
+  var NEW = "__new__";
+  function catNames() { return Object.keys(DATA.categories).sort(); }
+  function renderCategorySelects(selCat, selSub) {
+    var cats = catNames();
+    $("fCat").innerHTML = '<option value="">All categories</option>' + cats.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join("");
+    $("catList").innerHTML = cats.map(function (c) { return '<option value="' + esc(c) + '">'; }).join("");
+    var cur = selCat !== undefined ? selCat : $("f_category").value;
+    $("f_category").innerHTML = '<option value="">Choose…</option>' + cats.map(function (c) { return '<option' + (c === cur ? " selected" : "") + '>' + esc(c) + '</option>'; }).join("") + '<option value="' + NEW + '">➕ New category…</option>';
+    renderSubSelect(selSub);
+  }
+  function renderSubSelect(selSub) {
+    var cat = $("f_category").value, subs = (DATA.categories[cat] || []).slice().sort();
+    var cur = selSub !== undefined ? selSub : $("f_subcategory").value;
+    if (cur && subs.indexOf(cur) === -1) subs.push(cur);
+    $("f_subcategory").innerHTML = '<option value="">— None —</option>' + subs.map(function (s) { return '<option' + (s === cur ? " selected" : "") + '>' + esc(s) + '</option>'; }).join("") + (cat ? '<option value="' + NEW + '">➕ New subcategory…</option>' : "");
+  }
+  $("f_category").onchange = function () {
+    if (this.value === NEW) {
+      var n = (prompt("New category name (e.g. Electronics)") || "").trim();
+      if (n) { DATA.categories[n] = DATA.categories[n] || []; renderCategorySelects(n, ""); } else renderCategorySelects("", "");
+    } else renderSubSelect("");
+  };
+  $("f_subcategory").onchange = function () {
+    if (this.value === NEW) {
+      var n = (prompt("New subcategory under " + $("f_category").value + " (e.g. Mobile Phones)") || "").trim();
+      var cat = $("f_category").value;
+      if (n) { DATA.categories[cat] = DATA.categories[cat] || []; if (DATA.categories[cat].indexOf(n) === -1) DATA.categories[cat].push(n); }
+      renderSubSelect(n || "");
+    }
+  };
+
+  /* ---------- Discount helper ---------- */
+  $("f_price").oninput = $("f_mrp").oninput = function () {
+    var p = Number($("f_price").value), m = Number($("f_mrp").value);
+    $("discInfo").textContent = p > 0 && m > p ? "Customers will see " + Math.round((m - p) / m * 100) + "% OFF" : (m && m < p ? "⚠ MRP is lower than the selling price" : "");
+  };
+
+  /* ---------- Images ---------- */
+  function renderImages() {
+    $("imgs").innerHTML = IMAGES.map(function (u, i) {
+      return '<div class="im' + (i === 0 ? " first" : "") + '"><img src="' + esc(u) + '" alt=""><button type="button" class="x" data-x="' + i + '">✕</button>' +
+        (i > 0 ? '<button type="button" class="l" data-l="' + i + '">◀ Main</button>' : "") + '</div>';
+    }).join("") + (IMAGES.length < 5 ? '<div class="add-img" id="addImg">📷<br>Add photos</div>' : "");
+    $("imgs").querySelectorAll("[data-x]").forEach(function (b) { b.onclick = function () { IMAGES.splice(Number(b.dataset.x), 1); renderImages(); }; });
+    $("imgs").querySelectorAll("[data-l]").forEach(function (b) { b.onclick = function () { var i = Number(b.dataset.l); IMAGES.unshift(IMAGES.splice(i, 1)[0]); renderImages(); }; });
+    var a = $("addImg"); if (a) a.onclick = function () { $("fileInput").click(); };
+  }
+  $("addUrl").onclick = function () {
+    var u = $("imgUrl").value.trim(); if (!u) return;
+    var m = u.match(/drive\.google\.com\/file\/d\/([\w-]{20,})/) || u.match(/[?&]id=([\w-]{20,})/);
+    if (m) u = "https://lh3.googleusercontent.com/d/" + m[1] + "=w1200";
+    if (IMAGES.length < 5) IMAGES.push(u); $("imgUrl").value = ""; renderImages();
+  };
+  $("fileInput").onchange = function () {
+    var files = Array.prototype.slice.call(this.files, 0, 5 - IMAGES.length); this.value = "";
+    var done = 0; $("saveBtn").disabled = true;
+    (function next() {
+      if (!files.length) { $("upStatus").textContent = done ? "✓ " + done + " photo(s) uploaded" : ""; $("saveBtn").disabled = false; return; }
+      var f = files.shift(); $("upStatus").textContent = "Uploading " + f.name + "…";
+      resize(f, 1400, 0.85).then(function (dataUrl) {
+        return call("adminUploadImage", PIN, dataUrl, f.name.replace(/\.\w+$/, "") + ".jpg", "image/jpeg");
+      }).then(function (r) { IMAGES.push(r.url); done++; renderImages(); next(); })
+        .catch(function (e) { toast("Upload failed: " + errMsg(e), true); next(); });
+    })();
+  };
+  function resize(file, max, quality) {
+    return new Promise(function (resolve, reject) {
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        var s = Math.min(1, max / Math.max(img.width, img.height));
+        var c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        var ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, c.width, c.height); ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); resolve(c.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = function () { reject(new Error("Could not read this image")); };
+      img.src = url;
+    });
+  }
+
+  /* ---------- Form ---------- */
+  var FIELDS = ["id","name","brand","price","mrp","stock","description","specifications","warranty","tags","delivery","returns"];
+  function resetForm() {
+    $("pform").reset(); $("f_id").value = ""; IMAGES = []; renderImages(); $("discInfo").textContent = "";
+    $("formTitle").textContent = "Add a new product"; $("saveBtn").textContent = "Save product";
+    renderCategorySelects("", "");
+  }
+  $("resetBtn").onclick = resetForm;
+  document.querySelector('[data-tab="form"]').addEventListener("click", function () { if (!$("f_id").value && !$("f_name").value) resetForm(); });
+
+  function editProduct(id, asCopy) {
+    var p = DATA.products.filter(function (x) { return x.id === id; })[0]; if (!p) return;
+    resetForm();
+    FIELDS.forEach(function (k) { if ($("f_" + k) && p[k] !== undefined) $("f_" + k).value = p[k]; });
+    $("f_features").value = (p.features || []).join("\n");
+    $("f_active").checked = p.active !== false; $("f_featured").checked = !!p.featured;
+    renderCategorySelects(p.category, p.subcategory);
+    IMAGES = (p.rawImages && p.rawImages.length ? p.images : []).slice(); renderImages();
+    if (asCopy) { $("f_id").value = ""; $("f_name").value = p.name + " (copy)"; $("formTitle").textContent = "Add a new product (copied)"; }
+    else { $("formTitle").textContent = "Edit " + p.id; $("saveBtn").textContent = "Update product"; }
+    $("f_price").oninput();
+    showTab("form");
+  }
+
+  $("pform").onsubmit = function (e) {
+    e.preventDefault();
+    if ($("f_category").value === NEW || !$("f_category").value) { toast("Choose a category", true); return; }
+    var data = {};
+    FIELDS.forEach(function (k) { data[k] = $("f_" + k).value; });
+    data.category = $("f_category").value;
+    data.subcategory = $("f_subcategory").value === NEW ? "" : $("f_subcategory").value;
+    data.features = $("f_features").value.split("\n");
+    data.images = IMAGES; data.active = $("f_active").checked; data.featured = $("f_featured").checked;
+    $("saveBtn").disabled = true; $("saveBtn").textContent = "Saving…";
+    call("adminSaveProduct", PIN, data).then(function (r) {
+      toast(r.message + " (" + r.id + ")"); resetForm(); return reload();
+    }).then(function () { showTab("list"); })
+      .catch(function (e) { toast(errMsg(e), true); })
+      .then(function () { $("saveBtn").disabled = false; if ($("saveBtn").textContent === "Saving…") $("saveBtn").textContent = $("f_id").value ? "Update product" : "Save product"; });
+  };
+
+  /* ---------- Categories tab ---------- */
+  function renderCats() {
+    var counts = {};
+    DATA.products.forEach(function (p) { var k = p.category + "||" + (p.subcategory || ""); counts[k] = (counts[k] || 0) + 1; counts[p.category] = (counts[p.category] || 0) + 1; });
+    $("catTree").innerHTML = catNames().map(function (c) {
+      return '<div class="cat"><b>' + esc(c) + '</b> <span class="muted">(' + (counts[c] || 0) + ' products)</span><div class="chips">' +
+        (DATA.categories[c] || []).map(function (s) { return '<span>' + esc(s) + ' · ' + (counts[c + "||" + s] || 0) + '</span>'; }).join("") + '</div></div>';
+    }).join("") || '<p class="muted">No categories yet.</p>';
+  }
+  $("addCatBtn").onclick = function () {
+    var c = $("c_cat").value.trim(), s = $("c_sub").value.trim(), i = $("c_icon").value.trim();
+    if (!c) { toast("Type a category name", true); return; }
+    this.disabled = true;
+    call("adminAddCategory", PIN, c, s, i).then(function () { toast("Saved"); $("c_sub").value = ""; $("c_icon").value = ""; return reload(); })
+      .catch(function (e) { toast(errMsg(e), true); }).then(function () { $("addCatBtn").disabled = false; });
+  };
+
+  renderImages();
+</script>
+</body>
+</html>
