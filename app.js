@@ -5,7 +5,7 @@
    Manager (<API_URL>?page=admin) or edit the Products sheet.
 */
 const CONFIG = {
-  API_URL: "https://script.google.com/macros/s/AKfycbw1oaSik-8vD_kEl2yNKWTU5HUbQT-3zQ-RImWyMGszb1IpcaTAVLHKpWANUIYNGNkz/exec",
+  API_URL: "https://script.google.com/macros/s/AKfycbwVJv8tGGoLiQssPuwKrfhAWeIumSoOIpoRRe4kM6GiVHgA7Qp1wJWGiFDFtR4BRnS_9g/exec",
   RAZORPAY_KEY_ID: "rzp_live_TgLVSTx6twXbmO",   // Key ID is public. NEVER put the Key Secret here.
   CURRENCY: "INR",
   STORE_NAME: "TAPSHIPP",
